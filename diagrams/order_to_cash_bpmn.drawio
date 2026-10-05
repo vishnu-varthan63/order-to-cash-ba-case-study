@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" modified="2026-11-30T12:30:00.000Z" agent="OmniCart-BA" version="24.0.0" type="device">
+  <diagram id="o2c-to-be-bpmn" name="To-Be Order-to-Cash BPMN">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="pool1" value="OmniCart Order-to-Cash (To-Be BPMN 2.0)" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=30;horizontalStack=0;fillColor=#1E3A6D;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1520" height="760" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_cust" value="Customer" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool1">
+          <mxGeometry x="30" y="0" width="1490" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_start" value="Checkout &amp; Pay" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;fontStyle=1;" vertex="1" parent="lane_cust">
+          <mxGeometry x="60" y="55" width="100" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c_track" value="5-Milestone Tracking &amp; Self-Cancel (Pre-Pack)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;" vertex="1" parent="lane_cust">
+          <mxGeometry x="1150" y="50" width="220" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_oms" value="OMS &amp; Rule Engine" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool1">
+          <mxGeometry x="30" y="170" width="1490" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="o_lock" value="PIN Check + 15m ATP Stock Lock (Idempotent)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;" vertex="1" parent="lane_oms">
+          <mxGeometry x="200" y="65" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="o_gate" value="Risk / Credit Rule Engine" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontStyle=1;" vertex="1" parent="lane_oms">
+          <mxGeometry x="440" y="55" width="130" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="o_ready" value="Auto-Approve READY_FOR_WMS (&lt;5s)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;" vertex="1" parent="lane_oms">
+          <mxGeometry x="660" y="65" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_ops" value="Ops / Finance Exception Team" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool1">
+          <mxGeometry x="30" y="370" width="1490" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="op_queue" value="Exception Queue (SLA Timer + Mandatory Remark)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;" vertex="1" parent="lane_ops">
+          <mxGeometry x="415" y="60" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="op_refund" value="Auto-Refund &amp; Release Lock (If Rejected)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#6B7280;" vertex="1" parent="lane_ops">
+          <mxGeometry x="660" y="60" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane_wms" value="WMS &amp; Billing / GST" style="swimlane;html=1;startSize=30;horizontal=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool1">
+          <mxGeometry x="30" y="560" width="1490" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="w_pick" value="Webhook Push -&gt; Zone Pick-Slip &amp; Pack" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#1D4ED8;" vertex="1" parent="lane_wms">
+          <mxGeometry x="660" y="65" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="w_gst" value="Assign AWB + Auto GST Invoice (CGST/SGST or IGST)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;" vertex="1" parent="lane_wms">
+          <mxGeometry x="920" y="65" width="210" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="pool1" source="c_start" target="o_lock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="pool1" source="o_lock" target="o_gate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Standard" edge="1" parent="pool1" source="o_gate" target="o_ready" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="Flagged" edge="1" parent="pool1" source="o_gate" target="op_queue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="Approve" edge="1" parent="pool1" source="op_queue" target="o_ready" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="Reject" edge="1" parent="pool1" source="op_queue" target="op_refund" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="pool1" source="o_ready" target="w_pick" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="pool1" source="w_pick" target="w_gst" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="pool1" source="w_gst" target="c_track" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
