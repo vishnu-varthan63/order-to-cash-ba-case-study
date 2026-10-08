@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniCart O2C Wireframe — Tracking Portal &amp; Ops Exception Queue</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: #f3f4f6; color: #1f2937; padding: 24px; }
+    .shell { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #d1d5db; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .topbar { background: #1e3a6d; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25); padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .tab-btn.active { background: #fff; color: #1e3a6d; }
+    .panel { padding: 22px; display: none; }
+    .panel.active { display: block; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-bottom: 16px; background: #fafafa; }
+    .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #dbeafe; color: #1d4ed8; }
+    .badge.warn { background: #fee2e2; color: #b91c1c; }
+    .badge.ok { background: #d1fae5; color: #047857; }
+    .timeline { display: flex; justify-content: space-between; margin: 24px 0; position: relative; }
+    .timeline::before { content: ""; position: absolute; top: 14px; left: 6%; right: 6%; height: 3px; background: #cbd5e1; z-index: 0; }
+    .step { position: relative; z-index: 1; text-align: center; width: 20%; font-size: 12px; }
+    .dot { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 6px; background: #cbd5e1; color: #fff; line-height: 28px; font-weight: 700; }
+    .step.done .dot { background: #059669; }
+    .step.current .dot { background: #1d4ed8; box-shadow: 0 0 0 4px #bfdbfe; }
+    .btn { padding: 8px 14px; border-radius: 6px; border: 1px solid #d1d5db; cursor: pointer; font-weight: 600; font-size: 13px; background: #fff; }
+    .btn.primary { background: #1e3a6d; color: #fff; border-color: #1e3a6d; }
+    .btn.danger { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f1f5f9; color: #334155; }
+    .notice { font-size: 12px; color: #4b5563; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div><strong>OmniCart O2C Low-Fidelity Wireframe</strong> <span style="opacity:.8;font-size:12px;">(US-09, US-10, US-21 to US-24)</span></div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('customer', this)">1. Customer Tracking Portal</button>
+        <button class="tab-btn" onclick="showTab('ops', this)">2. Ops Exception Queue</button>
+      </div>
+    </div>
+
+    <div id="customer" class="panel active">
+      <div class="card">
+        <div class="row">
+          <div>
+            <strong>Order #ORD-2026-10482</strong> &nbsp;
+            <span id="orderStatusBadge" class="badge">WMS_QUEUED (Pre-Pack)</span>
+            <div class="notice">Guest Lookup PII Masked: Phone <strong>******3385</strong> | Delivery: <strong>Chennai, TN - 600001</strong></div>
+          </div>
+          <div>
+            <button class="btn" onclick="simulatePack()">Simulate Pack Event (US-18)</button>
+            <button id="invoiceBtn" class="btn primary" disabled onclick="alert('Downloaded INV/FY26-27/000412.pdf (CGST + SGST Split)')">Download GST Invoice</button>
+            <button id="cancelBtn" class="btn danger" onclick="cancelOrder()">Cancel Order (US-24)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>5-Milestone Order Timeline (US-22)</strong>
+        <div class="timeline">
+          <div class="step done"><div class="dot">1</div><strong>Placed</strong><div>10:00 AM</div></div>
+          <div class="step done"><div class="dot">2</div><strong>Verified</strong><div>10:01 AM</div></div>
+          <div id="stepPacked" class="step current"><div class="dot">3</div><strong>Packing</strong><div>In Progress</div></div>
+          <div id="stepShipped" class="step"><div class="dot">4</div><strong>Shipped</strong><div>Pending AWB</div></div>
+          <div class="step"><div class="dot">5</div><strong>Delivered</strong><div>Est. Dec 02</div></div>
+        </div>
+        <div id="cutoffMsg" class="notice">Self-serve cancellation is enabled prior to packing completion.</div>
+      </div>
+    </div>
+
+    <div id="ops" class="panel">
+      <div class="card">
+        <div class="row">
+          <strong>Exception Review Queue — Sorted by Shortest SLA (US-09, US-10)</strong>
+          <span class="badge warn">SLA Alert Threshold: 2h</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Order ID</th><th>Reason Code</th><th>Amount</th><th>SLA Left</th><th>Mandatory Remark &amp; Action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ORD-2026-10491</strong></td>
+            <td><span class="badge warn">CREDIT_LIMIT</span></td>
+            <td>₹1,20,000 (B2B)</td>
+            <td><strong style="color:#dc2626;">18 mins</strong></td>
+            <td>
+              <input id="rem1" type="text" placeholder="Min 10 chars remark..." style="padding:5px;width:180px;" />
+              <button class="btn primary" onclick="decide('rem1','Approved -> READY_FOR_WMS')">Approve</button>
+              <button class="btn danger" onclick="decide('rem1','Rejected -> Auto-Refund Triggered')">Reject</button>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ORD-2026-10503</strong></td>
+            <td><span class="badge warn">HIGH_COD</span></td>
+            <td>₹14,200 (COD)</td>
+            <td><strong>45 mins</strong></td>
+            <td>
+              <input id="rem2" type="text" placeholder="Min 10 chars remark..." style="padding:5px;width:180px;" />
+              <button class="btn primary" onclick="decide('rem2','Approved -> READY_FOR_WMS')">Approve</button>
+              <button class="btn danger" onclick="decide('rem2','Rejected -> Order Cancelled')">Reject</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function simulatePack() {
+      document.getElementById('orderStatusBadge').textContent = 'PACKED (AWB Assigned)';
+      document.getElementById('orderStatusBadge').className = 'badge ok';
+      document.getElementById('stepPacked').className = 'step done';
+      document.getElementById('stepShipped').className = 'step current';
+      document.getElementById('invoiceBtn').disabled = false;
+      document.getElementById('cancelBtn').disabled = true;
+      document.getElementById('cutoffMsg').textContent = 'Cancel disabled: Order already packed and GST invoice INV/FY26-27/000412 generated.';
+    }
+    function cancelOrder() {
+      document.getElementById('orderStatusBadge').textContent = 'CANCELLED_REFUND_INITIATED';
+      document.getElementById('orderStatusBadge').className = 'badge warn';
+      document.getElementById('cancelBtn').disabled = true;
+      document.getElementById('cutoffMsg').textContent = 'Order cancelled, ATP inventory released, and prepaid refund initiated.';
+    }
+    function decide(inputId, outcome) {
+      const val = document.getElementById(inputId).value.trim();
+      if (val.length < 10) { alert('Validation Blocked (US-10): Enter at least 10 characters in the audit remark.'); return; }
+      alert('Audit Log Saved -> ' + outcome + ' | Remark: ' + val);
+    }
+  </script>
+</body>
+</html>

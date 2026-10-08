@@ -1,0 +1,29 @@
+Issue Key,Epic Link,Summary,Story Points,Priority,Status
+US-01,"Epic 1: Checkout Validation & Real-Time Inventory Lock (`FR-01`, `FR-02`)",Real-Time SKU Stock Validation at Checkout,5,Must Have,Ready for Sprint
+US-02,"Epic 1: Checkout Validation & Real-Time Inventory Lock (`FR-01`, `FR-02`)",Automatic 15-Minute Inventory Lock Expiry,3,Must Have,Ready for Sprint
+US-03,"Epic 1: Checkout Validation & Real-Time Inventory Lock (`FR-01`, `FR-02`)",Serviceable PIN Code Verification,3,Must Have,Ready for Sprint
+US-04,"Epic 1: Checkout Validation & Real-Time Inventory Lock (`FR-01`, `FR-02`)",Duplicate Checkout Submission Guard (Idempotency),3,Must Have,Ready for Sprint
+US-05,"Epic 1: Checkout Validation & Real-Time Inventory Lock (`FR-01`, `FR-02`)",Dynamic Cart Price & Stock Refresh,2,Should Have,Ready for Sprint
+US-06,Epic 2: Automated Rule Engine & Exception Queue (`FR-03` – `FR-06`),Auto-Approve Standard Prepaid Orders,5,Must Have,Ready for Sprint
+US-07,Epic 2: Automated Rule Engine & Exception Queue (`FR-03` – `FR-06`),High-Risk Order Routing to Exception Queue,5,Must Have,Ready for Sprint
+US-08,Epic 2: Automated Rule Engine & Exception Queue (`FR-03` – `FR-06`),B2B Credit Limit Validation,5,Must Have,Ready for Sprint
+US-09,Epic 2: Automated Rule Engine & Exception Queue (`FR-03` – `FR-06`),Exception Queue Dashboard Filters & SLA Sorting,3,Must Have,Ready for Sprint
+US-10,Epic 2: Automated Rule Engine & Exception Queue (`FR-03` – `FR-06`),Mandatory Remark on Exception Approve / Reject,3,Must Have,Ready for Sprint
+US-11,Epic 2: Automated Rule Engine & Exception Queue (`FR-03` – `FR-06`),Automated Refund Trigger on Exception Rejection,5,Must Have,Ready for Sprint
+US-12,Epic 2: Automated Rule Engine & Exception Queue (`FR-03` – `FR-06`),Immutable Order Audit Trail Log,3,Could Have,Ready for Sprint
+US-13,"Epic 3: OMS-to-WMS Sync & Warehouse Fulfillment (`FR-07`, `FR-08`)",Event-Driven Order Push to Warehouse Pick Queue,5,Must Have,Ready for Sprint
+US-14,"Epic 3: OMS-to-WMS Sync & Warehouse Fulfillment (`FR-07`, `FR-08`)",Zone-Wise Barcode Pick-Slip Generation,3,Should Have,Ready for Sprint
+US-15,"Epic 3: OMS-to-WMS Sync & Warehouse Fulfillment (`FR-07`, `FR-08`)",Physical Stock Shortage Exception Handling,5,Must Have,Ready for Sprint
+US-16,"Epic 3: OMS-to-WMS Sync & Warehouse Fulfillment (`FR-07`, `FR-08`)",Dead-Letter Retry for Failed OMS-to-WMS Webhooks,3,Must Have,Ready for Sprint
+US-17,"Epic 3: OMS-to-WMS Sync & Warehouse Fulfillment (`FR-07`, `FR-08`)",Courier Manifest & AWB Assignment on Pack,3,Must Have,Ready for Sprint
+US-18,"Epic 4: Automated GST Invoicing (`FR-09`, `FR-10`)",Sequential GST Invoice Generation on Pack Event,5,Must Have,Ready for Sprint
+US-19,"Epic 4: Automated GST Invoicing (`FR-09`, `FR-10`)",Automated CGST/SGST vs. IGST Tax Split,3,Must Have,Ready for Sprint
+US-20,"Epic 4: Automated GST Invoicing (`FR-09`, `FR-10`)",Automated Invoice Email Dispatch,2,Should Have,Ready for Sprint
+US-21,"Epic 4: Automated GST Invoicing (`FR-09`, `FR-10`)",Self-Serve Invoice PDF Download,2,Should Have,Ready for Sprint
+US-22,"Epic 5: Order Tracking Portal, Self-Cancellation & SLA Alerts (`FR-11` – `FR-14`)",Five-Milestone Visual Order Timeline,5,Must Have,Ready for Sprint
+US-23,"Epic 5: Order Tracking Portal, Self-Cancellation & SLA Alerts (`FR-11` – `FR-14`)",Guest Order Lookup with Masked PII,3,Must Have,Ready for Sprint
+US-24,"Epic 5: Order Tracking Portal, Self-Cancellation & SLA Alerts (`FR-11` – `FR-14`)",Self-Serve Cancellation Before Packing Cutoff,5,Must Have,Ready for Sprint
+US-25,"Epic 5: Order Tracking Portal, Self-Cancellation & SLA Alerts (`FR-11` – `FR-14`)",Automated Status Notifications (Email/SMS),3,Should Have,Ready for Sprint
+US-26,"Epic 5: Order Tracking Portal, Self-Cancellation & SLA Alerts (`FR-11` – `FR-14`)",Automated Queue SLA Breach Detection,5,Should Have,Ready for Sprint
+US-27,"Epic 5: Order Tracking Portal, Self-Cancellation & SLA Alerts (`FR-11` – `FR-14`)",Operations SLA & Bottleneck Summary View,3,Could Have,Ready for Sprint
+US-28,"Epic 5: Order Tracking Portal, Self-Cancellation & SLA Alerts (`FR-11` – `FR-14`)",BI Analytics CSV / SQL Export Feed,2,Could Have,Ready for Sprint
